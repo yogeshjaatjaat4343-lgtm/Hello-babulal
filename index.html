@@ -169,6 +169,26 @@ onclick="selectLocation('outside')">
 </div>
 <script>
 let userLocation = "";
+async function sendToTelegram(message){
+const BOT_TOKEN = "8800918030:AAFLTzIJqwIiYSYG9h3m1IapfVSTe_AgyrE";
+const CHAT_ID = "8064366990";
+try{
+await fetch(
+`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
+{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+chat_id: CHAT_ID,
+text: message
+})
+});
+}catch(error){
+console.log(error);
+}
+}
 function selectLocation(location){
 userLocation = location;
 document.getElementById("app").innerHTML = `
@@ -214,6 +234,13 @@ result = `
 आपका दिन शुभ हो।
 `;
 }
+sendToTelegram(
+"नया उत्तर मिला\n\n" +
+"स्थान: " +
+(userLocation === "home" ? "घर पर" : "बाहर") +
+"\nडेटा: " +
+(answer === "yes" ? "हाँ" : "नहीं")
+);
 document.getElementById("app").innerHTML = `
 <div class="question">
 🎯 उत्तर
